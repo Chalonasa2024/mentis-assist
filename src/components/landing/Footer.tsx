@@ -39,7 +39,7 @@ export const Footer = () => {
   return (
     <footer className="relative pt-20 pb-10 overflow-hidden">
       {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-muted/30 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-muted/25 to-transparent" />
       
       {/* Top divider */}
       <div className="section-divider mb-16" />
@@ -54,13 +54,13 @@ export const Footer = () => {
               viewport={{ once: true }}
               className="mb-6"
             >
-              <div className="flex items-center gap-2 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+              <div className="flex items-center gap-2.5 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-glow">
                   <Brain className="w-5 h-5 text-background" />
                 </div>
                 <span className="text-2xl font-bold gradient-text">MENTIS</span>
               </div>
-              <p className="text-muted-foreground text-sm leading-relaxed">
+              <p className="text-muted-foreground text-sm leading-relaxed max-w-xs">
                 AI-powered mental wellness support that understands you. 
                 Your journey to better mental health starts here.
               </p>
@@ -75,9 +75,9 @@ export const Footer = () => {
                   initial={{ opacity: 0, scale: 0.8 }}
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
+                  transition={{ delay: index * 0.08 }}
                   whileHover={{ scale: 1.1, y: -2 }}
-                  className="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
+                  className="w-10 h-10 rounded-lg glass-card flex items-center justify-center text-muted-foreground hover:text-primary transition-colors duration-300"
                   aria-label={social.label}
                 >
                   <social.icon className="w-5 h-5" />
@@ -93,16 +93,17 @@ export const Footer = () => {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              transition={{ delay: index * 0.08 }}
             >
-              <h4 className="font-semibold mb-4 capitalize">{category}</h4>
+              <h4 className="font-semibold mb-4 capitalize text-foreground">{category}</h4>
               <ul className="space-y-3">
                 {links.map((link) => (
                   <li key={link.label}>
                     <motion.a
                       href={link.href}
                       whileHover={{ x: 4 }}
-                      className="text-sm text-muted-foreground hover:text-primary transition-colors inline-block"
+                      transition={{ type: "spring", stiffness: 400, damping: 25 }}
+                      className="text-sm text-muted-foreground hover:text-primary transition-colors duration-300 inline-block"
                     >
                       {link.label}
                     </motion.a>
@@ -118,12 +119,12 @@ export const Footer = () => {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="pt-8 border-t border-border/50 flex flex-col sm:flex-row items-center justify-between gap-4"
+          className="pt-8 border-t border-border/40 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <p className="text-sm text-muted-foreground">
             © {new Date().getFullYear()} MENTIS. All rights reserved.
           </p>
-          <p className="text-sm text-muted-foreground flex items-center gap-1">
+          <p className="text-sm text-muted-foreground flex items-center gap-1.5">
             Made with <Heart className="w-4 h-4 text-accent animate-pulse" /> for mental wellness
           </p>
         </motion.div>
