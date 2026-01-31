@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Brain, Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const navLinks = [
   { label: "Features", href: "#features" },
@@ -48,7 +49,7 @@ export const Navbar = () => {
               <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-glow">
                 <Brain className="w-5 h-5 text-background" />
               </div>
-              <span className="text-xl font-bold gradient-text">MENTIS</span>
+              <Link to="/" className="text-xl font-bold gradienLinkxt border-3 border-black">MENTIS</Link>
             </motion.a>
 
             {/* Desktop Navigation */}
@@ -69,24 +70,28 @@ export const Navbar = () => {
 
             {/* CTA Buttons */}
             <div className="hidden md:flex items-center gap-3">
+              <Link to="/dashboard" target="_blank">
               <Button
                 variant="ghost"
                 size="sm"
                 className="text-muted-foreground hover:text-foreground font-medium"
               >
-                Sign In
+                dashboard
               </Button>
+              </Link>
               <motion.div 
                 whileHover={{ scale: 1.03 }} 
                 whileTap={{ scale: 0.98 }}
                 transition={{ type: "spring", stiffness: 400, damping: 25 }}
               >
+                <Link to="/ai-agent" >
                 <Button
                   size="sm"
                   className="bg-primary text-primary-foreground hover:bg-primary/90 rounded-full px-5 font-medium shadow-glow"
                 >
                   Get Started
                 </Button>
+                </Link>
               </motion.div>
             </div>
 
@@ -129,12 +134,16 @@ export const Navbar = () => {
                     </motion.a>
                   ))}
                   <div className="pt-4 border-t border-border flex flex-col gap-3">
+                    <Link to="/dashboard" target="_blank">
                     <Button variant="outline" className="w-full">
-                      Sign In
+                      dashboard
                     </Button>
+                    </Link>
+                    <Link to="/ai-agent" >
                     <Button className="w-full bg-primary text-primary-foreground">
                       Get Started
                     </Button>
+                    </Link>
                   </div>
                 </div>
               </div>

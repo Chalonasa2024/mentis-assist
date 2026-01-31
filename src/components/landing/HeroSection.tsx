@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Brain, Sparkles, ArrowRight, Play } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const FloatingParticle = ({ delay, duration, startX }: { delay: number; duration: number; startX: number }) => (
   <motion.div
@@ -151,10 +152,10 @@ export const HeroSection = () => {
               size="lg"
               className="group relative overflow-hidden bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 text-lg rounded-full shadow-glow transition-all duration-300"
             >
-              <span className="relative z-10 flex items-center gap-2 font-semibold">
+              <Link to="/ai-agent" className="relative z-10 flex items-center gap-2 font-semibold">
                 Get Started
                 <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
-              </span>
+              </Link>
               <motion.div
                 className="absolute inset-0 bg-gradient-to-r from-primary via-secondary/80 to-primary bg-[length:200%_100%]"
                 animate={{ backgroundPosition: ["0% 0%", "100% 0%", "0% 0%"] }}
